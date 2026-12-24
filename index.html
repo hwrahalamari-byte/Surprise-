@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Little Surprise For You</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;700;800&family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+        body {
+            font-family: 'Cairo', 'Montserrat', sans-serif;
+            background: linear-gradient(180deg, #FDF0F4 0%, #F8DDE5 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+        .container {
+            width: 100%;
+            max-width: 420px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 24px;
+        }
+        .top-subtitle {
+            font-family: 'Montserrat', 'Cairo', sans-serif;
+            font-size: 11px;
+            font-weight: 500;
+            letter-spacing: 3px;
+            color: #A36B81;
+            text-transform: uppercase;
+            margin-bottom: 4px;
+            animation: fadeInDown 1s ease-out;
+        }
+        .card {
+            background: #FFFFFF;
+            border-radius: 32px;
+            padding: 40px 24px;
+            width: 100%;
+            box-shadow: 0 12px 36px rgba(181, 126, 145, 0.12);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeInUp 1s ease-out;
+            transition: transform 0.5s ease, opacity 0.5s ease;
+        }
+        .heart-icon-wrapper {
+            margin-bottom: 20px;
+            color: #5D2E46;
+        }
+        .heart-icon-wrapper svg {
+            width: 44px;
+            height: 44px;
+            fill: none;
+            stroke: #5D2E46;
+            stroke-width: 2;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            animation: pulse 2s infinite ease-in-out;
+        }
+        .main-title {
+            font-size: 26px;
+            font-weight: 800;
+            color: #5D2E46;
+            margin-bottom: 16px;
+            line-height: 1.4;
+        }
+        .description {
+            font-size: 14px;
+            font-weight: 400;
+            color: #7A5B6B;
+            line-height: 1.8;
+            margin-bottom: 30px;
+            max-width: 85%;
+        }
+        .btn-surprise {
+            background-color: #B2647E;
+            color: #FFFFFF;
+            border: none;
+            border-radius: 50px;
+            padding: 14px 34px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 6px 20px rgba(178, 100, 126, 0.3);
+            transition: all 0.3s ease;
+            outline: none;
+            text-decoration: none;
+        }
+        .btn-surprise:hover, .btn-surprise:active {
+            background-color: #9C526A;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(178, 100, 126, 0.4);
+        }
+        .btn-surprise svg {
+            width: 18px;
+            height: 18px;
+            fill: currentColor;
+        }
+        .footer-note {
+            font-size: 11px;
+            color: #A36B81;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            animation: fadeIn 1.5s ease-out;
+        }
+        .footer-note svg {
+            width: 12px;
+            height: 12px;
+            fill: none;
+            stroke: currentColor;
+            stroke-width: 1.5;
+        }
+        .surprise-reveal {
+            display: none;
+            animation: popIn 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards;
+        }
+        .surprise-reveal.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .gift-box {
+            font-size: 60px;
+            margin-bottom: 15px;
+            animation: bounce 1.5s infinite;
+        }
+        .surprise-text {
+            font-size: 18px;
+            color: #5D2E46;
+            font-weight: 700;
+            line-height: 1.6;
+            margin-top: 10px;
+        }
+        .heart-particle {
+            position: absolute;
+            pointer-events: none;
+            font-size: 20px;
+            animation: floatUp 2.5s linear forwards;
+            z-index: 10;
+        }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(25px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeInDown {
+            from { opacity: 0; transform: translateY(-15px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes popIn {
+            from { opacity: 0; transform: scale(0.85); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.08); }
+        }
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-12px); }
+        }
+        @keyframes floatUp {
+            0% { transform: translateY(100vh) translateX(0) scale(0.5); opacity: 1; }
+            100% { transform: translateY(-10vh) translateX(var(--random-x)) scale(1.2); opacity: 0; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top-subtitle">A LITTLE SURPRISE FOR YOU</div>
+        <div class="card" id="mainCard">
+            <div class="heart-icon-wrapper">
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </div>
+            <h1 class="main-title">عندي لك شيء صغير...</h1>
+            <p class="description">مو هدية تنحط في علبة، ولا كلام منسوخ... بس شيء من قلبي، لك أنت.</p>
+            <button class="btn-surprise" id="openBtn">
+                افتح مفاجأتك
+                <svg viewBox="0 0 24 24">
+                    <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+                </svg>
+            </button>
+            <div class="surprise-reveal" id="surpriseContent">
+                <div class="gift-box">🎁❤️</div>
+                <h2 class="main-title" style="font-size: 22px; margin-top: 10px;">كل لحظة وأنت بخير وسعيد!</h2>
+                <p class="surprise-text">"أردت فقط أن أخبرك بأن وجودك يصنع فارقاً كبيراً في يومي... شكراً لأنك أنت."</p>
+            </div>
+        </div>
+        <div class="footer-note" id="footerNote">
+            <span>صُنعت بمحبة، لشخص واحد فقط</span>
+            <svg viewBox="0 0 24 24">
+                <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
+            </svg>
+        </div>
+    </div>
+    <script>
+        const openBtn = document.getElementById('openBtn');
+        const surpriseContent = document.getElementById('surpriseContent');
+        const mainTitle = document.querySelector('.main-title');
+        const description = document.querySelector('.description');
+
+        openBtn.addEventListener('click', () => {
+            mainTitle.style.display = 'none';
+            description.style.display = 'none';
+            openBtn.style.display = 'none';
+            surpriseContent.classList.add('active');
+            for (let i = 0; i < 35; i++) {
+                setTimeout(createHeart, i * 80);
+            }
+        });
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart-particle');
+            const heartsArray = ['❤️', '💖', '✨', '🌸', '💕'];
+            heart.innerText = heartsArray[Math.floor(Math.random() * heartsArray.length)];
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.setProperty('--random-x', (Math.random() * 200 - 100) + 'px');
+            heart.style.animationDuration = (Math.random() * 1.5 + 1.5) + 's';
+            heart.style.fontSize = (Math.random() * 15 + 15) + 'px';
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 3000);
+        }
+    </script>
+</body>
+</html>
